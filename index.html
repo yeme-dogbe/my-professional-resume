@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud & DevOps Engineer Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p {
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        .contact-item {
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        /* Summary & Sections */
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2 i {
+            color: var(--accent);
+        }
+
+        p.summary {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Tech Badges */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .badge:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            border-left: 2px solid var(--border);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 6px);
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .job-company {
+            color: var(--accent);
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .job-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding-left: 1rem;
+        }
+
+        .job-desc li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-card h3 a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .project-card h3 a:hover {
+            color: var(--accent);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .contact-info {
+                text-align: center;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .contact-item {
+                margin-bottom: 0;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            .job-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="header-title">
+            <h1>JEAN MARIE DOGBE</h1>
+            <p>Cloud & DevOps Engineer</p>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:alex.mercer@email.com">alex.mercer@email.com</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+1 (555) 019-2834</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>San Francisco, CA</span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <a href="#" target="_blank">github.com/alexm-devops</a>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <a href="#" target="_blank">linkedin.com/in/alexm</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Professional Summary -->
+    <section>
+        <h2><i class="fas fa-user"></i> Professional Summary</h2>
+        <p class="summary">
+            Results-driven Cloud & DevOps Engineer with 3 years of hands-on experience in automating, scaling, and optimizing cloud infrastructure. Proven track record of accelerating deployment cycles using CI/CD pipelines, lowering infrastructure overhead via Infrastructure as Code (IaC), and implementing robust containerized strategies. 
+        </p>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section>
+        <h2><i class="fas fa-tools"></i> Core Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Cloud Platforms</h3>
+                <div class="badges">
+                    <span class="badge">AWS (EC2, S3, RDS)</span>
+                    <span class="badge">Google Cloud (GCP)</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>IaC & Automation</h3>
+                <div class="badges">
+                    <span class="badge">Terraform</span>
+                    <span class="badge">Ansible</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Containers & Orchestration</h3>
+                <div class="badges">
+                    <span class="badge">Docker</span>
+                    <span class="badge">Kubernetes (EKS)</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>CI/CD & Scripting</h3>
+                <div class="badges">
+                    <span class="badge">GitHub Actions</span>
+                    <span class="badge">Jenkins</span>
+                    <span class="badge">Python & Bash</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+        <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="job-header">
+                    <div>
+                        <span class="job-title">DevOps Engineer</span> — 
+                        <span class="job-company">CloudScale Solutions</span>
+                    </div>
+                    <span class="job-date">2024 - Present</span>
+                </div>
+                <ul class="job-desc">
+                    <li>Designed and maintained production-grade infrastructure on AWS using Terraform, reducing manual provisioning time by 80%.</li>
+                    <li>Built enterprise CI/CD pipelines via GitHub Actions that decreased code deployment frequency from days to hours.</li>
+                    <li>Migrated a legacy monolithic application to Docker containers microservices architecture managed by Kubernetes.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="job-header">
+                    <div>
+                        <span class="job-title">Associate Cloud Engineer</span> — 
+                        <span class="job-company">Nexus Tech Systems</span>
+                    </div>
+                    <span class="job-date">2023 - 2024</span>
+                </div>
+                <ul class="job-desc">
+                    <li>Managed AWS cloud resources and monitored application health using Prometheus and Grafana dashboards.</li>
+                    <li>Automated routine system administration tasks using Bash and Python scripts, saving 10+ operational hours weekly.</li>
+                    <li>Configured centralized logging using ELK Stack to streamline troubleshooting and security auditing.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Key Projects -->
+    <section>
+        <h2><i class="fas fa-code-branch"></i> Featured Work</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>
+                    <a href="#">GitOps EKS Pipeline</a>
+                    <i class="fas fa-external-link-alt" style="font-size: 0.85rem; color: var(--text-muted)"></i>
+                </h3>
+                <p>An automated GitOps deployment pipeline using ArgoCD and AWS EKS. Synchronizes Kubernetes clusters seamlessly with GitHub repository states.</p>
+                <div class="badges">
+                    <span class="badge" style="font-size:0.75rem;">Kubernetes</span>
+                    <span class="badge" style="font-size:0.75rem;">ArgoCD</span>
+                    <span class="badge" style="font-size:0.75rem;">AWS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>
+                    <a href="#">Multi-Region IaC Architecture</a>
+                    <i class="fas fa-external-link-alt" style="font-size: 0.85rem; color: var(--text-muted)"></i>
+                </h3>
+                <p>Highly available, multi-region AWS setup leveraging Terraform Modules, featuring auto-scaling groups and secure VPC peering layout.</p>
+                <div class="badges">
+                    <span class="badge" style="font-size:0.75rem;">Terraform</span>
+                    <span class="badge" style="font-size:0.75rem;">VPC</span>
+                    <span class="badge" style="font-size:0.75rem;">IAM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section>
+        <h2><i class="fas fa-certificate"></i> Certifications</h2>
+        <div class="badges">
+            <span class="badge"><i class="fab fa-aws" style="color: #ff9900; margin-right: 5px;"></i> AWS Certified Solutions Architect – Associate</span>
+            <span class="badge"><i class="fas fa-dharmachakra" style="color: #326ce5; margin-right: 5px;"></i> Certified Kubernetes Administrator (CKA)</span>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
